@@ -1,11 +1,9 @@
-# Reaction inbox
+# Reaction inbox (retired)
 
-Your own approved reaction images. Put the file here, add it to `reactions.json`:
-
-```json
-{"file": "my_shocked.png", "emotion": "shocked", "approved": true}
-```
-
-A scene uses one with `{"at": "Wrong", "do": "reaction", "who": "guide", "emotion": "shocked", "use_inbox": true}`;
-the image is cropped to a circle on the character's head for under 1.5 s. Without a matching approved
-image, the built-in drawn face for that emotion is used. Remember this repo is public: anything here is public.
+This repo is PUBLIC: no meme images, reaction clips or film/TV clips here (git ignores this folder).
+They live in the PRIVATE repo Venloud/kindled-iron-voice, folders `reactions/` (meme images and reaction
+clips, named by emotion: `confused.jpg`, `god_did.mp4`) and `movie_reference/` (film/TV clips, named by
+scene: `burning_bush.mp4`). Add a file there on GitHub (Add file -> Upload files) or with
+`python kindled_iron/tools/fetch_clip.py "<url or search>" --start S --dur 2 --name <words> --folder <folder>`.
+The workflow loads them at render time with VOICE_REPO_TOKEN. Switch: voice_profiles.json ->
+`use_third_party_clips` (or the workflow input), off = the pinned stock / guide fallbacks.
